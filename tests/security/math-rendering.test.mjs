@@ -12,6 +12,8 @@ test('VitePress retains inline/block mathematics and ordinary code', async () =>
     const inline = md.render('Inline $x^2 + y^2 = z^2$.')
     assert.match(inline, /<mjx-container\b/)
     assert.match(inline, /<svg\b/)
+    // Juice must still inline MathJax CSS through Cheerio's selector engine.
+    assert.match(inline, /<mjx-assistive-mml\b[^>]*style="[^"]*position:\s*absolute/)
     assert.doesNotMatch(inline, /data-mjx-error|data-mml-node="merror"/)
 
     const block = md.render('$$\n\\frac{1}{2} + \\sqrt{x}\n$$')
